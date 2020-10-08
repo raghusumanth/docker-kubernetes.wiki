@@ -70,4 +70,47 @@ image will be taken and eventually turned to a container.
 these namesspaces and controlgroup are available in linux not on windows/mac.
 
 
+docker run <imagename>
+ex: docker run hello-world
+
+overriding default commands:
+docker run <imagename> command!(Default command will be overridden)
+docker run busybox echo hi there
+docker run busybox ls
+
+FS snapshot: bin, dev,etc,home,proc,root
+
+docker run hello-world echo hi there
+docker run hello-world ls
+
+listing running containers:
+docker ps
+
+listing all containers including stopped containers:
+docker ps -a
+docker ps --all
+
+container lifecycle:
+
+docker run= docker create + docker start
+
+docker create is to create a container out of an image.
+
+
+docker create hello-world //creates container with create command
+docker start -a <container id>
+docker start <containerId>
+
+-a makes the docker to watch for output from the container and print on the terminal.
+
+
+
+
+
+
+
+
+
+
+
 
