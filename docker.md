@@ -103,6 +103,22 @@ docker start <containerId>
 
 -a makes the docker to watch for output from the container and print on the terminal.
 
+docker system prune
+
+docker logs <container id>
+docker create busybox echo hi there
+docker start <containerid>
+docker logs <containerid>   // to get emitted logs from the container
+
+docker stop <containerid> //graceful termination
+docker kill <containerid> //immediate termination
+docker create busybox ping google.com
+docker start <containerid>
+with stop command docker container doesn't stop in 10 seconds..it execute docker kill command.
+
+
+
+
 
 
 
