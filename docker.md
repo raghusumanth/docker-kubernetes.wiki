@@ -74,46 +74,46 @@ docker run <imagename>
 ex: docker run hello-world
 
 overriding default commands:
-docker run <imagename> command!(Default command will be overridden)
-docker run busybox echo hi there
-docker run busybox ls
+* docker run <imagename> command!(Default command will be overridden)
+* docker run busybox echo hi there
+* docker run busybox ls
 
 FS snapshot: bin, dev,etc,home,proc,root
 
-docker run hello-world echo hi there
-docker run hello-world ls
+* docker run hello-world echo hi there
+* docker run hello-world ls
 
 listing running containers:
 docker ps
 
 listing all containers including stopped containers:
-docker ps -a
-docker ps --all
+* docker ps -a
+* docker ps --all
 
-container lifecycle:
+* container lifecycle:
 
-docker run= docker create + docker start
+* docker run= docker create + docker start
 
-docker create is to create a container out of an image.
+* docker create is to create a container out of an image.
 
 
-docker create hello-world //creates container with create command
-docker start -a <container id>
-docker start <containerId>
+* docker create hello-world //creates container with create command
+* docker start -a <container id>
+* docker start <containerId>
 
--a makes the docker to watch for output from the container and print on the terminal.
+* -a makes the docker to watch for output from the container and print on the terminal.
 
-docker system prune
+* docker system prune
 
-docker logs <container id>
-docker create busybox echo hi there
-docker start <containerid>
-docker logs <containerid>   // to get emitted logs from the container
+* docker logs <container id>
+* docker create busybox echo hi there
+* docker start <containerid>
+* docker logs <containerid>   // to get emitted logs from the container
 
-docker stop <containerid> //graceful termination
-docker kill <containerid> //immediate termination
-docker create busybox ping google.com
-docker start <containerid>
+* docker stop <containerid> //graceful termination
+* docker kill <containerid> //immediate termination
+* docker create busybox ping google.com
+* docker start <containerid>
 with stop command docker container doesn't stop in 10 seconds..it execute docker kill command.
 
 executing commands in a running container:
@@ -127,11 +127,11 @@ docker exec -it <containerid> redis-cli
 
 docker exec -it <containerid> bash
 
-purpose of -it
-every single container is running inside a virtual machine running linux.
-these processes run on a linux eventhough docker is running on windows/mac.
-every process running in a container has 3 communication channels attached to it.
-STDIN, STDOUT, STDERR
+* purpose of -it
+* every single container is running inside a virtual machine running linux.
+* these processes run on a linux eventhough docker is running on windows/mac.
+* every process running in a container has 3 communication channels attached to it.
+* STDIN, STDOUT, STDERR
 
 These channels are used to communicate information either into the process or out from the process. 
 -it= -i -t
@@ -168,9 +168,9 @@ Unsable Image
 
 
 Creating a Docker File Flow:
-->Specify a base image
-->Run some commands to install additional programs
-->Specify a command to run on container startup
+* ->Specify a base image
+* ->Run some commands to install additional programs
+* ->Specify a command to run on container startup
 
 
 #Use an existing image as a base
@@ -191,10 +191,10 @@ Dockerfile  Teardown
 Writing a dockerfile==Being given a computer with no OS and being told to install Chrom
 
 what is baseimage?
-it is the initial OS from where we build the image
-base image is decided based on the need
-they come with a preinstalled set of programs that are useful to you
-apk: apache package manager
+* it is the initial OS from where we build the image
+* base image is decided based on the need
+* they come with a preinstalled set of programs that are useful to you
+* apk: apache package manager
 
 The build process in detail:
 during RUN command a temporary inmemory container is created to execute the RUN commands.
@@ -205,20 +205,20 @@ if series of steps are going to change then it is going to build the steps again
 
 
 Tagging an image:
-docker run <imageid/tag>
+* docker run <imageid/tag>
 
-docker build -t <tagname> <specify the directory of files/folders to use for the build>
-docker build -t <tagname> .
-<tagname>=<dockerid>/<repo/projectname>:<latest/version> 
+* docker build -t <tagname> <specify the directory of files/folders to use for the build>
+* docker build -t <tagname> .
+* <tagname>=<dockerid>/<repo/projectname>:<latest/version> 
 
 generating image with docker commit:
 We can also use a container to generate image out of it. Use an existing image to create a container. The container can be modified and an image can be generated from it.
 
-docker run -it alpine sh
-apk add --update redis
-docker commit -C 'CMD "redis-server"' <id of running container>
+* docker run -it alpine sh
+* apk add --update redis
+* docker commit -C 'CMD "redis-server"' <id of running container>
 
-docker run <imageid>
+* docker run <imageid>
 
 
 
