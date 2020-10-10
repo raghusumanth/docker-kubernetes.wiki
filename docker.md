@@ -104,6 +104,26 @@ listing all containers including stopped containers:
 * -a makes the docker to watch for output from the container and print on the terminal.
 
 * docker system prune
+removing stopped containers:
+docker system prune
+- all stopped containers
+- all networks not used by at least one container
+- all dangling images
+- all dangling build cache
+
+
+
+to start docker:
+docker start <container id>
+
+
+
+Retrieving Log Outputs:
+
+Stopping Containers:
+
+MultiCommand Containers
+
 
 * docker logs <container id>
 * docker create busybox echo hi there
