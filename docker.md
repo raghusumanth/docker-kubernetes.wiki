@@ -220,6 +220,31 @@ We can also use a container to generate image out of it. Use an existing image t
 
 * docker run <imageid>
 
+Making real project with Docker:
+Steps:
+
+
+NodeJS:
+
+package.json:
+{
+"dependencies":{
+"express":"*"
+},
+"scripts":{
+"start":"node index.js"
+}
+}
+
+index.js:
+const express=require('express');
+
+const app=express();
+app.get('/',(req,res)=>{
+
+res.send('Hello NodeJS');
+
+});
 
 
 
