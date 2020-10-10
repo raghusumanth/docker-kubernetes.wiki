@@ -116,6 +116,109 @@ docker create busybox ping google.com
 docker start <containerid>
 with stop command docker container doesn't stop in 10 seconds..it execute docker kill command.
 
+executing commands in a running container:
+docker exec -it <containerid> <command>
+
+docker: reference to docker client
+exec: run another command
+-it: allow us to provide input to the container
+<command>: command to execute
+docker exec -it <containerid> redis-cli
+
+docker exec -it <containerid> bash
+
+purpose of -it
+every single container is running inside a virtual machine running linux.
+these processes run on a linux eventhough docker is running on windows/mac.
+every process running in a container has 3 communication channels attached to it.
+STDIN, STDOUT, STDERR
+
+These channels are used to communicate information either into the process or out from the process. 
+-it= -i -t
+
+Getting command prompt in a container:
+docker exec -it <containerid> sh
+//gets full access inside the container
+command processors: 
+bash
+powershell
+zsh
+sh
+
+docker run -it <imagename> <command>
+docker run -it busybox sh
+
+
+container isolation:
+ctrl+c
+ctrl+d
+exit
+
+Two containers will not automatically share their filesystem.
+
+
+Building Custom Images through Docker Server-
+Creating Docker Images:
+Each docker image has a FSSnapshot and Startup Command
+
+Dockerfile(Configuration to define how our container should behave)
+Docker Client(Docker Cli provides docker file to the server)
+Docker Server(Looks at all the lines of docker file configuration and builds a usable image to startup a new container)
+Unsable Image
+
+
+Creating a Docker File Flow:
+->Specify a base image
+->Run some commands to install additional programs
+->Specify a command to run on container startup
+
+
+#Use an existing image as a base
+FROM alpine
+
+#Download and install a dependency
+RUN apk add --update redis
+
+#Tell the image what to do when it starts as a container
+CMD  ["redis-server"]
+
+
+to build the image from a docke rfile:
+docker build .
+docker run <imageid>
+
+Dockerfile  Teardown
+Writing a dockerfile==Being given a computer with no OS and being told to install Chrom
+
+what is baseimage?
+it is the initial OS from where we build the image
+base image is decided based on the need
+they come with a preinstalled set of programs that are useful to you
+apk: apache package manager
+
+The build process in detail:
+during RUN command a temporary inmemory container is created to execute the RUN commands.
+
+
+when certain parts of the image building are used again then the docker will try to fetch the image generated from cache instead of execute those steps again.
+if series of steps are going to change then it is going to build the steps again instead of taking from cache
+
+
+Tagging an image:
+docker run <imageid/tag>
+
+docker build -t <tagname> <specify the directory of files/folders to use for the build>
+docker build -t <tagname> .
+<tagname>=<dockerid>/<repo/projectname>:<latest/version> 
+
+generating image with docker commit:
+We can also use a container to generate image out of it. Use an existing image to create a container. The container can be modified and an image can be generated from it.
+
+docker run -it alpine sh
+apk add --update redis
+docker commit -C 'CMD "redis-server"' <id of running container>
+
+docker run <imageid>
 
 
 
