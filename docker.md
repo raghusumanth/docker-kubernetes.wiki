@@ -273,6 +273,31 @@ res.send('Hello NodeJS');
 });
 
 
+Dockerfile
+
+FROM alpine
+RUN npm install
+CMD ["npm","start"]
+
+
+Gets error saying npm is not available
+
+hub.docker.com
+
+#Using different image
+FROM node:6.14
+RUN npm install 
+CMD ["npm","start"]
+
+
+FROM node:alpine
+RUN npm install
+CMD ["npm","start"]
+
+
+
+
+
 
 
 
