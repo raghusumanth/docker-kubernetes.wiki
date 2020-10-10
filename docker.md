@@ -221,8 +221,14 @@ We can also use a container to generate image out of it. Use an existing image t
 * docker run <imageid>
 
 Making real project with Docker:
+
 Steps:
 
+* create nodejs webapp
+* create a dockerfile
+* build image from dockerfile
+* run image as container
+* connect to webapp from a browser
 
 NodeJS:
 
