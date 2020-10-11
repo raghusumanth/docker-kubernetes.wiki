@@ -330,6 +330,16 @@ docker run -p 8080:8080 <imageid/name>
 docker run -p 8080:8080 hello-node
 
 
+specifying working directory:
+docker run -it hello-node sh
+ls
+
+WORKDIR <workdirector relative path>
+WORKDIR /usr/app
+<workdirector relative path>: any following command will be executed relative to this path in the container
+
+
+
 
 
 
