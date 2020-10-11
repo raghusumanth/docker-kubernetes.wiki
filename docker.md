@@ -371,6 +371,20 @@ redis(visits=n)
 
 Introducing Docker Compose:
 
+docker run redis
+
+options for connecting containers:
+* Using Docker CLI's Network features
+* Use Docker Compose
+
+### Docker Componse:
+* Separate CLI that gets installed along with Docker
+* Used to start up multiple Docker containers at the same time.
+* Automates some of the long-winded arguments we were passing to 'docker run'
+
+
+
+
 
 
 
