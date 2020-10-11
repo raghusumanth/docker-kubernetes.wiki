@@ -361,6 +361,16 @@ COPY ./ ./
 CMD ["npm","start"]
 
 
+Docker compose with Multiple Local containers:
+
+visit count app:
+browser
+NodeApp
+redis(visits=n)
+
+
+Introducing Docker Compose:
+
 
 
 
