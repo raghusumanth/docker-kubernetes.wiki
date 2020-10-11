@@ -338,6 +338,28 @@ WORKDIR <workdirector relative path>
 WORKDIR /usr/app
 <workdirector relative path>: any following command will be executed relative to this path in the container
 
+Unnecessary rebuids:
+for small change of source files we should not rebuild completely like running npm install etc.
+so copy the dependencies first then the source files
+as we installed dependencies first it will not invalidate the cache for dependencies and as later step copies the code files we can as many no of times as required.
+
+Dockerfile:
+
+#Specify a base image
+FROM node:alpine
+
+WORKDIR /usr/app
+
+#Install some dependencies
+COPY ./package.json ./
+
+RUN npm install
+
+COPY ./ ./
+
+#Default command
+CMD ["npm","start"]
+
 
 
 
