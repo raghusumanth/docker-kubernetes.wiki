@@ -272,6 +272,11 @@ res.send('Hello NodeJS');
 
 });
 
+app.listen(8080,()=>{
+console.log('Listening on port: 8080');
+});
+
+
 
 Dockerfile
 
@@ -291,10 +296,12 @@ CMD ["npm","start"]
 
 
 FROM node:alpine
+COPY ./ ./
 RUN npm install
 CMD ["npm","start"]
 
 
+make sure index.js and package.json files is available inside the container when we run npm install command.
 
 
 
