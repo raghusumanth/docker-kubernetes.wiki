@@ -382,6 +382,33 @@ options for connecting containers:
 * Used to start up multiple Docker containers at the same time.
 * Automates some of the long-winded arguments we were passing to 'docker run'
 
+Docker Compose Files:
+Contains all the options we'd normally pass to docker-cli
+
+Networking with Docker Compose:
+
+Docker Compose Commands:
+* docker-compose up   //equivalent to docker run <image>
+* docker-compose up --build   //equivalent to docker build .  and docker run <image>
+
+stopping docker compose containers:
+
+docker compose makes it much easier to work with multiple containers.
+
+to run a container in the backgroud: docker run -d redis
+
+docker stop <containerid>
+
+with docker componse we can automatically startup multiple containers in the background at same time and then close them all at same time with one single command.
+
+Launch in background: docker-compose up -d
+
+Stop containers: docker-compose down
+
+container maintenance with Componse:
+
+
+
 
 
 
