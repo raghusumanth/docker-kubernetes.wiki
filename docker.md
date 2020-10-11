@@ -405,7 +405,18 @@ Launch in background: docker-compose up -d
 
 Stop containers: docker-compose down
 
-container maintenance with Componse:
+container maintenance with Compose:
+
+how to deal with containers that crash:
+how to restart a container automatically that crashes with some error
+automatic container restarts:
+
+restart policies:
+* "no": Never attempt to restart this container if it stops or crashes
+* "always": If this container stops "for any reason" always attempt to restart it
+* "on-failure": Only restart if the container stops with an error code
+* "unless-stopped":  Always restart unless we(the developers) forcibly stop it
+
 
 
 
