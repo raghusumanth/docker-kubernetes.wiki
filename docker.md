@@ -418,6 +418,16 @@ restart policies:
 * "unless-stopped":  Always restart unless we(the developers) forcibly stop it
 
 
+by default "no" restart policy is assigned to all containers. "no" restart policy means donot attempt to restart the container. 
+
+
+docker-compose ps
+//this command works in the directory where docker-compose file is available
+//if we run from a directory it will be asking for which containers you need status as we don't have docker-componse file.
+//it cannot figueout which container you are trying to findout.
+//it need docker-compose file as reference to find out which container you are asking for.
+
+
 
 
 
