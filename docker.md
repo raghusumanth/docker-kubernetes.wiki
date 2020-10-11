@@ -304,11 +304,30 @@ CMD ["npm","start"]
 make sure index.js and package.json files is available inside the container when we run npm install command.
 
 
+using Docker Toolbox that we will not be able to use localhost in any of the applications going forward. Instead, we will need to use the IP address returned by running docker-machine ip
+
+Very commonly this is 192.168.99.100, but for you, it could be slightly different.
 
 
 
+Copying Build files:
+
+COPY <PATH TO FOLDER TO COPY FROM ON YOUR MACHINE RELATIVE TO BUILD CONTEXT> <PLACE TO COPY STUFF TO INSIDE THE CONTAINER>
+
+COPY ./ ./
+
+docker build -t raghu/simpleweb .
+
+docker run raghu/simpleweb
 
 
+by default no traffic that is coming to the computer/localhost network will not be routed to the container. container will have isolated set of ports that can receive traffic. By default no incoming traffic into the computer is going to be directed into the container. into to redirect the localhost requests we have to setup explicit port mapping. with this automatically the requests are redirected to the container ports. this is only about incoming requests. there is no limitation on requests going out from container to outside world. there is only limitation on the incoming requests to the container. for container to enable incoming traffic we need to do slight modification on docker run command. port mapping is strictly runtime constraint. 
+
+docker run with port mapping:
+docker run -p <route incoming requests to this port on localhost to>:<this port inside the container> <imageid/name>
+docker run -p 8080:8080 <imageid/name>
+
+docker run -p 8080:8080 hello-node
 
 
 
