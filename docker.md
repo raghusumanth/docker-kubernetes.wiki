@@ -430,6 +430,110 @@ docker-compose ps
 
 
 
+Steps:
+
+* create nodejs webapp
+* create a dockerfile
+* build image from dockerfile
+* run image as container
+* connect to webapp from a browser
+
+
+we raise pull request from feature to master.
+Travis CI is a continuous integration provider
+
+Docker's Purpose:
+
+
+Project Generation:
+node -v
+
+Instead of this:
+
+npm install -g create-react-app
+
+create-react-app frontend
+
+We need to run this command:
+
+npx create-react-app frontend
+
+
+necessary commands:
+commands to interact with project-
+* npm run start: startup a development server. For development use only
+* npm run test: Runs tests associated with the project
+* npm run build: Builds a production version of the application
+
+
+In development env:
+npm run start
+
+In production env:
+npm run build
+
+
+Dockerfile.dev:
+FROM node:alpine
+
+WORKDIR '/app'
+
+COPY package.json
+
+RUN npm install
+
+COPY . .
+
+CMD ["npm","run","start"]
+
+
+when we run below command:
+docker build .
+//we gets unable to find Dockerfile
+
+instead run below command:
+docker build -f Dockerfile.dev .
+
+
+Duplicating Dependencies:
+
+
+React App exists Immediately with Docker Run command:
+
+Due to a recent update in the Create React App library, we will need to change how we start our containers.
+
+In the upcoming lecture, you'll need to add the -it flag to run the container in interactive mode:
+
+docker run -it -p 3000:3000 CONTAINER_ID
+
+
+starting a container:
+
+docker run <imageid>
+
+docker run -p 3000:3000 <imageid>
+
+
+inorder to reflect one small change in docker. we need to rebuild our complete image. instead we have a clever solution.
+
+Docker Volumes:
+
+instead of copying the snapshot of the source code to each container we can make a small change in docker run command that we use during startup or running container. By adjusting the command we are going to use a feature called Docker volumes. We are going to use a palceholder inside the docker container. instead of copying the sourcefiles snapshot we are going to use references in docker container and gives us access to the files and folders inside the folder of local machine. this is similar to the kind of port mapping we used.
+
+We docker volume we can set the mapping from a holder inside the container to the folder outside the container
+sometimes setting docker volume is till pain just because of the syntax we use. 
+
+docker run -p 3000:3000 -v /app/node_modules -v $(pwd):/app <imageid>
+
+docker run -p 3000:3000 -v <localpath> -v <containerpath> <imageid>
+
+docker run -p 3000:3000 -v $(pwd):/app  imageid
+
+
+
+
+
+
 
 
 
