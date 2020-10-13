@@ -531,6 +531,19 @@ docker run -p 3000:3000 -v $(pwd):/app  imageid
 
 
 
+docker-compose down && docker-compose up --build
+
+
+shorthand with dockercompose:
+version: '3'
+services:
+    web:
+        build: .
+        ports:
+            - "3000:3000"
+        volumes:
+            - /app/node_modules
+            - .:/app  
 
 
 
