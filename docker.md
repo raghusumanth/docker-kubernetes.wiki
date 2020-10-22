@@ -551,17 +551,17 @@ whole purpose of docker compose is to make execution of docker run easier.
 With above command execution we get error if we have different name for Dockerfile. We need to Override Dockerfile selection.
 context defines the folder from where code files/folders need to be pulled from. If there are nested project need to define the root folder of project to context.
 
-* version: '3'
-* services:
-*     web:
-*         build:
-*               context: <. or reactprojectrootfoldername>
-*               dockerfile: Dockerfile.dev
-*         ports:
-*             - "3000:3000"
-*         volumes:
-*             - /app/node_modules
-*             - .:/app  
+ version: '3'
+ services:
+     web:
+         build:
+               context: <. or reactprojectrootfoldername>
+               dockerfile: Dockerfile.dev
+         ports:
+             - "3000:3000"
+         volumes:
+             - /app/node_modules
+             - .:/app  
 
 
 
