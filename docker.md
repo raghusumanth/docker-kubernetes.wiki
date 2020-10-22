@@ -628,6 +628,15 @@ services:
 docker-compose up --build
 
 
+docker attach will by default attach our terminal to stdin of the primary process running inside the container.
+primary process is the one with process id as 1 when we run ps on the shell of container.
+docker exec -it <containerid> sh
+ps
+
+
+Need for Nginx:
+
+
 
 
 
