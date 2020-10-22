@@ -563,7 +563,12 @@ context defines the folder from where code files/folders need to be pulled from.
              - /app/node_modules
              - .:/app  
 
+If you are using any version of Windows and your React app is not automatically reloading after a code change, you can add this environment variable to your compose file:
 
+services:
+  web:
+    environment:
+      - CHOKIDAR_USEPOLLING=true
 
 
 
