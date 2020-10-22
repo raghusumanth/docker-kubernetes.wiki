@@ -571,6 +571,25 @@ services:
       - CHOKIDAR_USEPOLLING=true
 
 
+Do we need to copy?
+After Volume Mounting System we don't need to copy the code into docker container but it is a good practice to keep COPY command to copy the source code to docker container.
+
+* npm run start: starts up a development server. for development use only
+* npm run test: Runs tests associated with the project
+* npm run build: Builds a production version of the application.
+
+
+We are going to use Travis CI which is a continuous integration tool for running tests.
+1. docker build -f Dockerfile.dev .
+1. docker run CMD ["npm","run","start"]
+1. docker run -it <imageid> npm run test
+ here we are overriding default run command by giving  npm run test while running docker image.
+
+
+Live Updating Tests:
+we can use existing container to run dynamic tests.
+* docker exec -it <containerid> npm run test
+
 
 
 
