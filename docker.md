@@ -529,6 +529,18 @@ docker run -p 3000:3000 -v <localpath> -v <containerpath> <imageid>
 
 docker run -p 3000:3000 -v $(pwd):/app  imageid
 
+docker-compose:
+version: '3'
+services:
+    redis-server:
+        image: 'redis'
+    node-app:
+        #restart: always
+        #restart: on-failure
+        restart: 'no'
+        build: .
+        ports:
+            - "4001:8081"
 
 
 docker-compose down && docker-compose up --build
@@ -591,6 +603,29 @@ we can use existing container to run dynamic tests.
 * docker exec -it <containerid> npm run test
 
 
+
+version: '3' 
+services: 
+	web: 
+		build: 
+			context: <. or reactprojectrootfoldername> 
+			dockerfile: Dockerfile.dev 
+		ports: 
+			- "3000:3000" 
+		volumes: 
+			- /app/node_modules 
+			- .:/app
+	tests:
+		build:
+			context: .
+			dockerfile: Dockerfile.dev
+		volumes:
+			- /app/node_modules
+			- .:/app
+		command:["npm","run","test"]
+		
+
+docker-compose up --build
 
 
 
